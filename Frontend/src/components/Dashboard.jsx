@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Card, Row, Col, Container } from "react-bootstrap";
@@ -13,7 +14,6 @@ import {
 Chart.register(...registerables);
 
 const Dashboard = () => {
-  const [orders, setOrders] = useState([]);
   const [stats, setStats] = useState({
     totalOrders: 0,
     completedOrders: 0,
@@ -27,14 +27,21 @@ const Dashboard = () => {
 
   const fetchOrders = async () => {
     try {
-      const response = await axios.get("http://localhost:8080/api/orders/admin-all");
+      const response = await axios.get(
+        "http://localhost:8080/api/orders/admin-all"
+      );
+
       const orderData = response.data;
-      setOrders(orderData);
 
       const totalOrders = orderData.length;
-      const completedOrders = orderData.filter((o) => o.status === "Completed").length;
+      const completedOrders = orderData.filter(
+        (o) => o.status === "Completed"
+      ).length;
       const pendingOrders = totalOrders - completedOrders;
-      const revenue = orderData.reduce((sum, o) => sum + o.total, 0);
+      const revenue = orderData.reduce(
+        (sum, o) => sum + o.total,
+        0
+      );
 
       setStats({
         totalOrders,
@@ -75,7 +82,12 @@ const Dashboard = () => {
   ];
 
   const barChartData = {
-    labels: ["Total Orders", "Completed Orders", "Pending Orders", "Revenue"],
+    labels: [
+      "Total Orders",
+      "Completed Orders",
+      "Pending Orders",
+      "Revenue",
+    ],
     datasets: [
       {
         label: "Order Stats",
@@ -104,7 +116,9 @@ const Dashboard = () => {
 
   return (
     <Container className="py-4">
-      <h2 className="text-center fw-bold mb-4">🧁 Admin Dashboard</h2>
+      <h2 className="text-center fw-bold mb-4">
+        🧁 Admin Dashboard
+      </h2>
 
       {/* Stats Cards */}
       <Row className="mb-4">
@@ -117,8 +131,12 @@ const Dashboard = () => {
                 borderRadius: "16px",
                 transition: "transform 0.3s",
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.03)")}
-              onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
+              onMouseEnter={(e) =>
+                (e.currentTarget.style.transform = "scale(1.03)")
+              }
+              onMouseLeave={(e) =>
+                (e.currentTarget.style.transform = "scale(1)")
+              }
             >
               <Card.Body>
                 <div className="mb-2">{card.icon}</div>
@@ -133,7 +151,10 @@ const Dashboard = () => {
       {/* Bar Chart */}
       <Row>
         <Col md={12}>
-          <div className="p-4 shadow rounded" style={{ background: "#fff7e6" }}>
+          <div
+            className="p-4 shadow rounded"
+            style={{ background: "#fff7e6" }}
+          >
             <Bar data={barChartData} options={chartOptions} />
           </div>
         </Col>
@@ -143,7 +164,3 @@ const Dashboard = () => {
 };
 
 export default Dashboard;
-
-
-
-
