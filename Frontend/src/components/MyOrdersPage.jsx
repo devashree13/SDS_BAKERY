@@ -24,7 +24,7 @@ const MyOrdersPage = () => {
 
     try {
       const response = await axios.get(
-        `http://localhost:8080/api/orders/user/${user.email}`
+        `https://sds-bakery.onrender.com/api/orders/user/${user.email}`
       );
       if (Array.isArray(response.data)) {
         setOrders(response.data); // Make sure the response is an array
@@ -77,7 +77,7 @@ const MyOrdersPage = () => {
                   <td>{order.id}</td>
                   <td>
                     <img
-                      src={`http://localhost:8080/uploads/${item.imagePath}`}
+                      src={`https://sds-bakery.onrender.com/uploads/${item.imagePath}`}
                       alt={item.name}
                       style={{ width: "50px", height: "50px", objectFit: "cover" }}
                     />

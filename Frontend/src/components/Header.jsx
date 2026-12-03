@@ -47,7 +47,7 @@ const Header = () => {
 
   const fetchTotalSales = async () => {
     try {
-      const response = await axios.get("http://localhost:8080/api/orders/total-sales", {
+      const response = await axios.get("https://sds-bakery.onrender.com/api/orders/total-sales", {
         headers: {
           Authorization: `Bearer ${JSON.parse(localStorage.getItem("user"))?.token}`,
         },

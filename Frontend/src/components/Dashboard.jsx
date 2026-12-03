@@ -28,7 +28,7 @@ const Dashboard = () => {
   const fetchOrders = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:8080/api/orders/admin-all"
+        "https://sds-bakery.onrender.com/api/orders/admin-all"
       );
 
       const orderData = response.data;

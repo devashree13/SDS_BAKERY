@@ -55,7 +55,7 @@ const ProductManagement = () => {
   }, [products, searchQuery, categoryFilter]);
 
   const fetchProducts = () => {
-    axios.get("http://localhost:8080/api/products").then((res) => {
+    axios.get("https://sds-bakery.onrender.com/api/products").then((res) => {
       setProducts(res.data);
     });
   };
@@ -73,7 +73,7 @@ const ProductManagement = () => {
     formData.append("image", selectedFile);
 
     axios
-      .post("http://localhost:8080/api/products", formData, {
+      .post("https://sds-bakery.onrender.com/api/products", formData, {
         headers: { "Content-Type": "multipart/form-data" },
       })
       .then(() => {
@@ -85,7 +85,7 @@ const ProductManagement = () => {
   };
 
   const deleteProduct = (id) => {
-    axios.delete(`http://localhost:8080/api/products/${id}`).then(() => {
+    axios.delete(`https://sds-bakery.onrender.com/api/products/${id}`).then(() => {
       fetchProducts();
       showNotification("Product deleted.");
     });
@@ -102,7 +102,7 @@ const ProductManagement = () => {
     if (selectedFile) formData.append("image", selectedFile);
 
     axios
-      .put(`http://localhost:8080/api/products/${editingProduct.id}`, formData, {
+      .put(`https://sds-bakery.onrender.com/api/products/${editingProduct.id}`, formData, {
         headers: { "Content-Type": "multipart/form-data" },
       })
       .then(() => {
@@ -303,7 +303,7 @@ const ProductManagement = () => {
                       <td>{p.category}</td>
                       <td>
                         {p.imagePath && (
-                          <img src={`http://localhost:8080/${p.imagePath}`} alt={p.name} style={imgStyle} />
+                          <img src={`https://sds-bakery.onrender.com/${p.imagePath}`} alt={p.name} style={imgStyle} />
                         )}
                       </td>
                       <td>

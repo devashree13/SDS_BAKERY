@@ -38,7 +38,7 @@ export const CartProvider = ({ children }) => {
     const user = JSON.parse(localStorage.getItem("user"));
     if (!user) return;
     try {
-      const response = await axios.get(`http://localhost:8080/api/cart/user?email=${user.email}`);
+      const response = await axios.get(`https://sds-bakery.onrender.com/api/cart/user?email=${user.email}`);
       const total = response.data.reduce((sum, item) => sum + item.quantity, 0);
       setCartCount(total);
     } catch (error) {

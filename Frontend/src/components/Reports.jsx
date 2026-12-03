@@ -1,21 +1,26 @@
-    
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { Container, Row, Col, Card, Table } from "react-bootstrap";
-import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, Tooltip, Legend } from "recharts";
+import { Container, Row, Col, Card } from "react-bootstrap";
+import {
+    PieChart,
+    Pie,
+    Cell,
+    ResponsiveContainer,
+    BarChart,
+    Bar,
+    XAxis,
+    Tooltip,
+    Legend
+} from "recharts";
 
 const Reports = () => {
     const [salesReport, setSalesReport] = useState({});
-    const [orderReport, setOrderReport] = useState([]);
-    const [lowStockProducts, setLowStockProducts] = useState([]);
-    const [trendData, setTrendData] = useState([]);
+    const [trendData] = useState([]);
 
     useEffect(() => {
-        axios.get("http://localhost:8080/api/reports/sales").then(res => setSalesReport(res.data));
-         axios.get("http://localhost:8080/api/reports/orders").then(res => setOrderReport(res.data));
-        // axios.get("http://localhost:8080/api/reports/low-stock").then(res => setLowStockProducts(res.data));
-        // axios.get("http://localhost:8080/api/reports/trend").then(res => setTrendData(res.data)); // Sample
+        axios.get("https://sds-bakery.onrender.com/api/reports/sales")
+            .then(res => setSalesReport(res.data));
     }, []);
 
     const pieData = [
@@ -35,9 +40,10 @@ const Reports = () => {
 
     return (
         <Container className="mt-5 mb-5">
-            <h2 className="text-center mb-5 fw-bold" style={{ color: "#F97316" }}>📊 Business Reports Dashboard</h2>
+            <h2 className="text-center mb-5 fw-bold" style={{ color: "#F97316" }}>
+                📊 Business Reports Dashboard
+            </h2>
 
-            {/* Summary Cards */}
             <Row className="mb-4">
                 <Col md={3}>
                     <Card style={{ ...cardStyle, backgroundColor: "#3B82F6" }}>
@@ -45,18 +51,21 @@ const Reports = () => {
                         <h2>{salesReport.totalSessions || 3061}</h2>
                     </Card>
                 </Col>
+
                 <Col md={3}>
                     <Card style={{ ...cardStyle, backgroundColor: "#F59E0B" }}>
                         <h6>Pages / Visit</h6>
                         <h2>{salesReport.pagesPerVisit || 1.31}</h2>
                     </Card>
                 </Col>
+
                 <Col md={3}>
                     <Card style={{ ...cardStyle, backgroundColor: "#6366F1" }}>
                         <h6>Unique Visitors</h6>
                         <h2>{salesReport.uniqueVisitors || 2328}</h2>
                     </Card>
                 </Col>
+
                 <Col md={3}>
                     <Card style={{ ...cardStyle, backgroundColor: "#10B981" }}>
                         <h6>Conversion Rate</h6>
@@ -65,9 +74,9 @@ const Reports = () => {
                 </Col>
             </Row>
 
-            {/* Trend Bar Chart */}
             <Card className="p-4 mb-5 border-0" style={{ borderRadius: "16px", backgroundColor: "#F0F9FF" }}>
                 <h4 className="mb-4 text-primary">📈 Sessions Trend by Medium</h4>
+
                 <ResponsiveContainer width="100%" height={300}>
                     <BarChart data={trendData}>
                         <XAxis dataKey="month" />
@@ -82,28 +91,32 @@ const Reports = () => {
                 </ResponsiveContainer>
             </Card>
 
-            {/* Pie Chart */}
             <Card className="p-4 mb-5 border-0" style={{ borderRadius: "16px", backgroundColor: "#FFF7ED" }}>
                 <h4 className="mb-3 text-danger">🧑‍🤝‍🧑 New vs Returning Users</h4>
+
                 <ResponsiveContainer width="100%" height={300}>
                     <PieChart>
-                        <Pie data={pieData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={100} label>
+                        <Pie
+                            data={pieData}
+                            dataKey="value"
+                            nameKey="name"
+                            cx="50%"
+                            cy="50%"
+                            outerRadius={100}
+                            label
+                        >
                             {pieData.map((entry, index) => (
-                                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                                <Cell
+                                    key={`cell-${index}`}
+                                    fill={COLORS[index % COLORS.length]}
+                                />
                             ))}
                         </Pie>
                     </PieChart>
                 </ResponsiveContainer>
             </Card>
-
-            {/* Table Sections (keep your existing ones) */}
-            {/* Best-Selling Products */}
-            {/* Order Report */}
-            {/* Low Stock Products */}
         </Container>
     );
 };
 
 export default Reports;
-
-

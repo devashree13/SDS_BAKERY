@@ -66,7 +66,7 @@ const LoginPage = ({ onClose, onLoginSuccess }) => {
     }
 
     try {
-      const response = await axios.post("http://localhost:8080/api/user/register", {
+      const response = await axios.post("https://sds-bakery.onrender.com/api/user/register", {
         name: formData.name,
         email: formData.email,
         mobile: formData.mobile,
@@ -94,7 +94,7 @@ const LoginPage = ({ onClose, onLoginSuccess }) => {
     }
 
     try {
-      const response = await axios.post("http://localhost:8080/api/auth/admin/login", loginData);
+      const response = await axios.post("https://sds-bakery.onrender.com/api/auth/admin/login", loginData);
       const admin = response.data;
 
       login("admin", admin); // ✅ Use context to set user and type
@@ -124,7 +124,7 @@ const LoginPage = ({ onClose, onLoginSuccess }) => {
     }
 
     try {
-      const response = await axios.post("http://localhost:8080/api/auth/login", loginData);
+      const response = await axios.post("https://sds-bakery.onrender.com/api/auth/login", loginData);
       const user = response.data;
 
       login("user", user); // ✅ Use context to set user and type

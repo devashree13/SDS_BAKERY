@@ -12,7 +12,7 @@ const OrderDetailsPage = () => {
     const fetchOrderItem = async () => {
       try {
         const response = await fetch(
-          `http://localhost:8080/api/orders/${orderId}/${productId}`
+          `https://sds-bakery.onrender.com/api/orders/${orderId}/${productId}`
         );
 
         if (!response.ok) {
@@ -41,7 +41,7 @@ const OrderDetailsPage = () => {
         <div className="row">
           <div className="col-md-4 text-center">
             <img
-              src={`http://localhost:8080/uploads/${orderItem.imagePath}`}
+              src={`https://sds-bakery.onrender.com/uploads/${orderItem.imagePath}`}
               alt={orderItem.name}
               className="img-fluid rounded"
               style={{ maxHeight: "250px" }}

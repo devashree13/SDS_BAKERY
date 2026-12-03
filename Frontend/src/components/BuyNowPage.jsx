@@ -61,7 +61,7 @@ const BuyNowPage = () => {
     };
 
     axios
-      .post("http://localhost:8080/api/orders/place", orderPayload)
+      .post("https://sds-bakery.onrender.com/api/orders/place", orderPayload)
       .then(() => {
         setShowPopup(true);
         if (!localStorage.getItem("buyNowItem")) {
@@ -79,7 +79,7 @@ const BuyNowPage = () => {
   const clearCartAfterOrder = async () => {
     const user = JSON.parse(localStorage.getItem("user"));
     try {
-      await axios.delete(`http://localhost:8080/api/cart/clear?email=${user.email}`);
+      await axios.delete(`https://sds-bakery.onrender.com/api/cart/clear?email=${user.email}`);
     } catch (error) {
       console.error("Failed to clear cart:", error);
     }
@@ -117,7 +117,7 @@ const BuyNowPage = () => {
                   <tr key={index}>
                     <td>
                       <Image
-                        src={`http://localhost:8080/uploads/${imagePath}`}
+                        src={`https://sds-bakery.onrender.com/uploads/${imagePath}`}
                         width={70}
                         height={70}
                         rounded

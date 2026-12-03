@@ -34,12 +34,12 @@ const CartPage = () => {
     try {
       setLoading(true);
       const response = await axios.get(
-        `http://localhost:8080/api/cart/user?email=${user.email}`
+        `https://sds-bakery.onrender.com/api/cart/user?email=${user.email}`
       );
 
       const itemPromises = response.data.map(async (item) => {
         const productResponse = await axios.get(
-          `http://localhost:8080/api/products/${item.productId}`
+          `https://sds-bakery.onrender.com/api/products/${item.productId}`
         );
         return {
           ...item,
@@ -63,7 +63,7 @@ const CartPage = () => {
     const user = JSON.parse(localStorage.getItem("user"));
     try {
       await axios.delete(
-        `http://localhost:8080/api/cart/clear?email=${user.email}`
+        `https://sds-bakery.onrender.com/api/cart/clear?email=${user.email}`
       );
       setCartItems([]);
       setCartCount(0);
@@ -103,7 +103,7 @@ const CartPage = () => {
     }
 
     try {
-      await axios.delete("http://localhost:8080/api/cart/remove", {
+      await axios.delete("https://sds-bakery.onrender.com/api/cart/remove", {
         data: {
           userEmail: user.email,
           productId: productId,
@@ -143,7 +143,7 @@ const CartPage = () => {
     setCartItems(updatedItems);
 
     try {
-      await axios.put("http://localhost:8080/api/cart/update", {
+      await axios.put("https://sds-bakery.onrender.com/api/cart/update", {
         userEmail: user.email,
         productId: productId,
         quantity: newQuantity,
@@ -214,7 +214,7 @@ const CartPage = () => {
               <tr key={item.productId}>
                 <td>
                   <Image
-                    src={`http://localhost:8080/uploads/${item.product.imagePath}`}
+                    src={`https://sds-bakery.onrender.com/uploads/${item.product.imagePath}`}
                     alt={item.product.name || "Product"}
                     style={{ width: "100px", height: "100px", objectFit: "cover" }}
                     onError={(e) => (e.target.src = "/fallback.jpg")}

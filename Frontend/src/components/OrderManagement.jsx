@@ -17,41 +17,41 @@ const AdminOrderPage = () => {
     revenue: 0,
   });
 
-  useEffect(() => {
-    fetchOrders();
-  }, []);
 
-  const fetchOrders = async () => {
-    try {
-      const response = await axios.get("http://localhost:8080/api/orders/admin-all");
-      setOrders(response.data);
+ const calculateStats = React.useCallback((orders) => {
+  let total = orders.length;
+  let completed = orders.filter((o) => o.status === "Completed").length;
+  let pending = orders.filter((o) => o.status !== "Completed").length;
+  let revenue = orders.reduce((sum, o) => sum + o.total, 0);
 
-      // Initialize statusUpdates map with current statuses
-      const statusMap = {};
-      response.data.forEach(order => {
-        statusMap[order.id] = order.status;
-      });
-      setStatusUpdates(statusMap);
+  setStats({
+    totalOrders: total,
+    completedOrders: completed,
+    pendingOrders: pending,
+    revenue: revenue,
+  });
+}, []);
 
-      calculateStats(response.data);
-    } catch (error) {
-      console.error("Error fetching orders:", error);
-    }
-  };
+const fetchOrders = React.useCallback(async () => {
+  try {
+    const response = await axios.get("https://sds-bakery.onrender.com/api/orders/admin-all");
+    setOrders(response.data);
 
-  const calculateStats = (orders) => {
-    let total = orders.length;
-    let completed = orders.filter((o) => o.status === "Completed").length;
-    let pending = orders.filter((o) => o.status !== "Completed").length;
-    let revenue = orders.reduce((sum, o) => sum + o.total, 0);
-
-    setStats({
-      totalOrders: total,
-      completedOrders: completed,
-      pendingOrders: pending,
-      revenue: revenue,
+    const statusMap = {};
+    response.data.forEach(order => {
+      statusMap[order.id] = order.status;
     });
-  };
+    setStatusUpdates(statusMap);
+
+    calculateStats(response.data);
+  } catch (error) {
+    console.error("Error fetching orders:", error);
+  }
+}, [calculateStats]);
+useEffect(() => {
+  fetchOrders();
+}, [fetchOrders]);
+
 
   const handleStatusChange = (orderId, newStatus) => {
     setStatusUpdates((prev) => ({ ...prev, [orderId]: newStatus }));
@@ -60,7 +60,7 @@ const AdminOrderPage = () => {
   const handleStatusUpdate = async (orderId) => {
     try {
       const newStatus = statusUpdates[orderId];
-      await axios.put(`http://localhost:8080/api/orders/${orderId}/update-status?status=${newStatus}`);
+      await axios.put(`https://sds-bakery.onrender.com/api/orders/${orderId}/update-status?status=${newStatus}`);
       
       // Set the success message for the toast notification
       setToastMsg("✅ Order status updated successfully!");
@@ -77,7 +77,7 @@ const AdminOrderPage = () => {
 
   const handleDelete = async (orderId) => {
     try {
-      await axios.delete(`http://localhost:8080/api/orders/${orderId}`);
+      await axios.delete(`https://sds-bakery.onrender.com/api/orders/${orderId}`);
       fetchOrders();
     } catch (error) {
       console.error("Error deleting order:", error);
@@ -162,7 +162,7 @@ const AdminOrderPage = () => {
                 </Button>
               </td>
             </tr>
-          ))}1
+          ))}
         </tbody>
       </Table>
     </Container>
